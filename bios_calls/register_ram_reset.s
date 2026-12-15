@@ -52,10 +52,11 @@ swi_RegisterRamReset:
     ldr lr, =#.register_ram_reset_loop
     
     .register_ram_reset_loop:
+        @ The last selected bit sets both carry and zero when shifted out.
+        cmp r3, #0
+        beq .register_ram_reset_return
         add r4, #2
         lsrs r3, #1
-        
-        beq .register_ram_reset_return  @ no more flags left
         bcc .register_ram_reset_loop
         
         @ we keep adding 2 to r4 because we cant shift it in ldrh, but we can in ldr
